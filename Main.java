@@ -1,46 +1,32 @@
+package com.example.zoo;
+
 public class Main {
-
     public static void main(String[] args) {
+        Zoo zoo = new Zoo();
 
-        Animal animal1 = new Animal("Mila", 5);
-        Animal animal2 = new Animal("Leo", 10);
+        zoo.addAnimal(new Lion("A1", "Simba", 5));
+        zoo.addAnimal(new Parrot("A2", "Kesha", 2));
+        zoo.addAnimal(new Lion("A3", "Nala", 4));
 
-        Zookeeper keeper1 = new Zookeeper("John", 2);
-        Zookeeper keeper2 = new Zookeeper("Mina", 6);
+        System.out.println("=== All animals ===");
+        zoo.printAll();
 
-        Zoo zoo = new Zoo("City Zoo", true);
+        System.out.println("\n=== Search by id: A2 ===");
+        Animal found = zoo.findById("A2");
+        System.out.println(found);
 
-        // print info
-        System.out.println("=== ZOO ===");
-        zoo.printInfo();
-
-        System.out.println("\n=== ANIMALS ===");
-        animal1.printInfo();
-        animal2.printInfo();
-
-        System.out.println("\n=== ZOOKEEPERS ===");
-        keeper1.printInfo();
-        keeper2.printInfo();
-
-        System.out.println("\n=== ZOO STATUS ===");
-        if (zoo.isOpen()) {
-            System.out.println("Zoo is open");
-        } else {
-            System.out.println("Zoo is closed");
+        System.out.println("\n=== Filter: age >= 4 ===");
+        for (Animal a : zoo.filterByMinAge(4)) {
+            System.out.println(a);
         }
 
-        System.out.println("\n=== ANIMAL LIST ===");
-        Animal[] animals = { animal1, animal2 };
+        System.out.println("\n=== Sort by name ===");
+        zoo.sortByName();
+        zoo.printAll();
 
-        for (int i = 0; i < animals.length; i++) {
-            animals[i].printInfo();
-        }
-
-        System.out.println("\n=== EXPERIENCE COMPARISON ===");
-        if (keeper1.getExperience() > keeper2.getExperience()) {
-            System.out.println("John is more experienced");
-        } else {
-            System.out.println("Mina is more experienced");
-        }
+        // показать equals/hashCode (уникальность по id)
+        System.out.println("\n=== equals/hashCode test ===");
+        Animal x = new Lion("A1", "OtherName", 10);
+        System.out.println("new Lion(A1) equals Simba? -> " + x.equals(zoo.findById("A1")));
     }
 }
